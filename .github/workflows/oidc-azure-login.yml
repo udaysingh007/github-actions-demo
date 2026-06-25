@@ -1,0 +1,31 @@
+name: OIDC Login to Azure
+
+# Demonstrates: federated OIDC auth to Azure - no client secret stored in GitHub.
+# Requires: an Entra ID app registration / UAMI with a federated credential
+# trusting this repo (subject: repo:<org>/<repo>:ref:refs/heads/main), and
+# these set as repo *variables* (not secrets - they aren't sensitive on their own):
+#   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write # required for OIDC token issuance
+  contents: read
+
+jobs:
+  azure-login:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+
+      - name: Azure login via OIDC
+        uses: azure/login@eec3c95657c1536435858eda1f3ff5437fee8474 # v2.3.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Confirm identity (sanity check)
+        run: az account show --output table

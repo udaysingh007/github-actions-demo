@@ -1,0 +1,18 @@
+name: CI (calls reusable workflow)
+
+# Demonstrates: calling a reusable workflow with `uses: ./.github/workflows/...`,
+# fanned out across a matrix - each matrix entry triggers its own run of the
+# reusable workflow.
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-matrix:
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    uses: ./.github/workflows/reusable-python-tests.yml
+    with:
+      python-version: ${{ matrix.python-version }}

@@ -29,4 +29,8 @@ Track what each workflow demonstrates as you add them:
 
 | Workflow file | Demonstrates |
 |---|---|
-| _(none yet)_ | |
+| `lint.yml` | PR-triggered lint job (ruff), least-privilege `permissions`, SHA-pinned actions |
+| `docker-build.yml` | buildx, GHA layer caching, pushing to GHCR with the built-in `GITHUB_TOKEN` |
+| `trivy-scan.yml` | Filesystem vuln scan, SARIF upload to the repo's Security tab |
+| `reusable-python-tests.yml` + `ci-call-reusable.yml` | Reusable workflow (`workflow_call`) fanned out across a version matrix |
+| `oidc-azure-login.yml` | Federated OIDC auth to Azure - no client secret stored in GitHub |
